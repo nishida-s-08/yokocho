@@ -7,7 +7,7 @@ float fb(vec2 p){ float s=0.,a=.5; for(int i=0;i<4;i++){ s+=a*n2(p); p=p*2.03+17
 vec3 haze(vec3 c,float d){ vec3 h=vec3(.006,.008,.014)+gc[6]*on[6]*.012+gc[0]*on[0]*.006; return mix(c,h,1.-exp(-d*.022)); }`;
 export const V_S = `attribute vec4 l0,l1; attribute vec3 col; attribute vec4 aux; varying vec3 vp,vn,vc,vw; varying vec4 a0,a1,vx;
 void main(){ vp=position; vn=normal; vc=col; vx=aux; a0=l0; a1=l1; vec4 w=modelMatrix*vec4(position,1.); vw=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-export const F_S = COMMON + `varying vec3 vp,vn,vc,vw; varying vec4 a0,a1,vx; uniform sampler2D R; uniform vec2 res; uniform vec3 eye; uniform float refl;
+export const F_S = COMMON + `varying vec3 vp,vn,vc,vw; varying vec4 a0,a1,vx; uniform sampler2D R, A; uniform vec2 res; uniform vec3 eye; uniform float refl;
 float hgt(vec2 q,int m){ if(m==1) return fb(q*9.)*.5+fb(q*41.)*.25; if(m==2) return .5*n2(vec2(q.x*70.,q.y*3.))+.2*n2(q*vec2(190.,9.)); if(m==11){ vec2 b=q/vec2(.21,.07); b.x+=.5*mod(floor(b.y),2.); vec2 f=abs(fract(b)-.5); return smoothstep(.49,.44,f.x)*smoothstep(.49,.38,f.y)*.8+.3*n2(q*60.); } if(m==4){ vec2 f=abs(fract(q/.10)-.5); return smoothstep(.49,.45,max(f.x,f.y)); } if(m==0) return n2(q*110.)*.7+n2(q*47.)*.4; return .3*n2(q*50.); }
 void main(){ int m=int(vx.x+.5); vec3 n=normalize(vn), v=eye-vw; float d=length(v); v/=d; vec2 q=abs(n.x)>.5?vec2(vp.z,vp.y):abs(n.y)>.5?vp.xz:vp.xy; vec3 al=vc; float E[8]; 
   E[0]=a0.x;E[1]=a0.y;E[2]=a0.z;E[3]=a0.w;E[4]=a1.x;E[5]=a1.y;E[6]=a1.z;E[7]=a1.w;
@@ -22,7 +22,7 @@ void main(){ int m=int(vx.x+.5); vec3 n=normalize(vn), v=eye-vw; float d=length(
   else if(m==5){ al*=.8+.35*dirt; al=mix(al,vec3(.16,.07,.03),smoothstep(.62,.8,streak)*.6); gl=.28; if(vx.w>.5&&abs(n.x)>.5){ vec2 c=vec2(fract((vp.z-vx.z)/.5+.5)-.5,0.); float zc=vp.z-vx.z, yc=vp.y-vx.w+10.; float r=length(vec2(zc-.10,yc)); float f=smoothstep(.235,.225,r); al*=mix(1.,.10+.16*smoothstep(.3,.6,abs(fract(r*32.)-.5)*2.),f); } }
   else if(m==7){ vec2 g=vec2(fract(q.x/.11),fract(vp.y/.0965)); al*=.35+.9*step(.16,g.x)*step(.22,g.y)*.3+.5*step(g.y,.22); gl=.2; }
   else if(m==8){ al*=.6+.6*dirt+.2*n2(q*70.); }
-  else if(m==12){ vec2 p=vec2(q.x,vp.y); float ln=step(.35,fract(p.x/.034))*step(.47,n2(vec2(p.x*150.,p.y*130.))); al*=.75+.3*dirt; al=mix(al,vec3(.03,.02,.02),ln*.8*step(.02,fract(p.y*1.))); }
+  else if(m==12){ if(abs(n.x)>.5){ vec2 p=vec2((vp.z-vx.z)/vx.y*-sign(n.x)+.5,(vp.y-vx.w)/(vx.y*2.9)); float id=floor(mod(vx.z*-7.3+vx.y*31.,6.)); float ink=texture2D(A,vec2((id+clamp(p.x,.02,.98))/6.,p.y)).r; al*=.78+.3*dirt; al=mix(vec3(.05,.018,.014),al,ink); } }
   else if(m==9){ al*=.5+1.1*n2(q*40.); gl=.12; }
   vec3 c=vec3(0.); float rough=mix(24.,90.,step(.4,gl));
   for(int g=0;g<8;g++){ float i=E[g]; i=i*i*mx[g]; vec3 L=gp[g]-vp; float ld=length(L); L/=ld; float nl=max(dot(n,L),0.); float k=mix(1.,clamp(max(dot(bn,L),0.)/max(nl,.22),0.,1.9),step(.02,nl)*.85); vec3 w=gc[g]*on[g]*i; c+=al*w*k; if(gl>0.) c+=w*gl*pow(max(dot(bn,normalize(L+v)),0.),rough)*3.; }

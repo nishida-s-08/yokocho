@@ -21,5 +21,7 @@ export const SIGNS = {
   floor: { w: 512, h: 1024, draw(c, n) { c.fillStyle = '#fffbe8'; c.fillRect(0, 0, 512, 1024); c.fillStyle = '#1d4fb0'; c.fillRect(0, 0, 512, 250); c.fillStyle = '#fff'; H(c, 'カラオケ', 40, 66, 432, 124, DELA); c.fillStyle = '#d3222a'; Vt(c, n, 110, 286, 292, 520, DELA); c.fillStyle = '#1d4fb0'; H(c, '営業中', 110, 862, 292, 104, DELA); } },
 };
 const needK = s => /[\u3400-\u9fff]/.test(s);
-export async function fonts(n) { const L = [['Yk Potta', n + 'スナック'], ['Yk Boku', n + '大衆酒場'], ['Yk Dela', n + '横丁居酒屋喫茶営業中BARカラオケ'], ['Yk Script', 'Abc']]; if (needK(n)) L.push(['Yk Potta K', n], ['Yk Boku K', n], ['Yk Dela K', n]); await Promise.all(L.map(([f, t]) => document.fonts.load(`40px "${f}"`, t).catch(() => {}))); }
+export async function fonts(n) { const L = [['Yk Potta', n + 'スナック'], ['Yk Boku', n + '大衆酒場やきとりおでんからあげもつなべえだまめラーメン'], ['Yk Dela', n + '横丁居酒屋喫茶営業中BARカラオケ'], ['Yk Script', 'Abc']]; if (needK(n)) L.push(['Yk Potta K', n], ['Yk Boku K', n], ['Yk Dela K', n]); await Promise.all(L.map(([f, t]) => document.fonts.load(`40px "${f}"`, t).catch(() => {}))); }
 export function paint(k, cv, n, r) { const s = SIGNS[k]; cv.width = s.w; cv.height = s.h; const c = cv.getContext('2d'); if (s.clear) c.clearRect(0, 0, s.w, s.h); c.lineWidth = 1; if (s.h > s.w * 1.5 || k === 'chochin') n = [...n].length > 7 ? n.split(/[・\s]/)[0] : n; s.draw(c, n, r); return cv; }
+/* six strips of paper with dishes on them */
+export function menu() { const c = document.createElement('canvas'); c.width = 1152; c.height = 556; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1152, 556); x.fillStyle = '#000'; ['やきとり', 'おでん', 'からあげ', 'もつなべ', 'えだまめ', 'ラーメン'].forEach((t, i) => Vt(x, t, i * 192 + 36, 40, 120, 476, BOKU)); return c; }
