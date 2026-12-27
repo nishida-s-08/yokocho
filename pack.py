@@ -1,4 +1,4 @@
-"""uv run --with pillow --with numpy python -I pack.py：assets/ の画像を縮めて src/tex.bin へ。R,G=法線 B=粗さ、AO は色に掛ける"""
+"""uv run --with pillow --with numpy python -I pack.py：assets/ の画像を縮めて src/tex.bin と、縦横が半分の src/tex_s.bin へ。R,G=法線 B=粗さ、AO は色に掛ける"""
 import json,struct,io,pathlib
 import numpy as np
 from PIL import Image,ImageFilter
@@ -8,14 +8,18 @@ def enc(a,q,alpha=None):
     im=Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8))
     if alpha is not None: im.putalpha(Image.fromarray((np.clip(alpha,0,1)*255).astype(np.uint8)))
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6,exact=True);return b.getvalue()
-blobs=[];off=0;H={'big':[],'small':[]}
+blobs=[];off=0;H={'big':[],'small':[]};bs=[];os_=0;Hs={'big':[],'small':[]}
+half=lambda a:(a[0::2,0::2]+a[1::2,0::2]+a[0::2,1::2]+a[1::2,1::2])/4
 def add(k,name,c,n,r,ao,alpha=None,qc=80,qn=76):
-    global off
+    global off,os_
     c=c*(.35+.65*ao[...,None]);nr=np.dstack([n[...,0],n[...,1],r]);e=[]
     w=np.ones(c.shape[:2]) if alpha is None else (alpha>.5)+1e-6
     mean=[float((c[...,i]**2.2*w).sum()/w.sum()) for i in range(3)]
     for b in(enc(c,qc,alpha),enc(nr,qn)):blobs.append(b);e+=[off,len(b)];off+=len(b)
-    H[k].append({'n':name,'m':[round(x,4) for x in mean],'b':e,'a':alpha is not None});print(k,name,[x//1024 for x in e[1::2]],'KB')
+    H[k].append({'n':name,'m':[round(x,4) for x in mean],'b':e,'a':alpha is not None});
+    e=[]
+    for b in(enc(half(c),qc,None if alpha is None else half(alpha)),enc(half(nr),qn)):bs.append(b);e+=[os_,len(b)];os_+=len(b)
+    Hs[k].append({**H[k][-1],'b':e});print(k,name,[x//1024 for x in e[1::2]],'KB')
 for t in 'asphalt_02 grey_plaster_02 concrete_wall_003 old_planks_02 dark_wooden_planks corrugated_iron_02 factory_brick red_plaster_weathered green_metal_rust tiled_floor_001 concrete_floor_worn_001 corrugated_iron'.split():
     d=A/'tex'/t;arm=op(d/'arm.jpg',1024);add('big',t,op(d/'Diffuse.jpg',1024),op(d/'nor_gl.jpg',1024),arm[...,1],arm[...,0],qc=74,qn=66)
 def mod(name,m,base,s=512,alpha=None,fix=None):
@@ -35,4 +39,5 @@ mod('crate2','plastic_crate_02','plastic_crate_02',alpha='alpha.png');mod('crate
 mod('shutter','rollershutter_door','rollershutter_door',1024);mod('bag','trashbag','trashbag');mod('can','metal_trash_can','metal_trash_can_rust');mod('card','cardboard_box_01','cardboard_box_01');mod('tank','propane_tank','propane_tank',fix=tank)
 mod('stool','folding_wooden_stool','folding_wooden_stool');mod('hose','garden_hose_wall_mounted_01','garden_hose_wall_mounted_01');mod('bucket','wooden_bucket_01','wooden_bucket_01');mod('lamp','industrial_wall_lamp','industrial_wall_lamp');mod('cable','modular_electric_cables','modular_electric_cables');mod('cbox','modular_electric_cables','modular_electric_cables_boxes');mod('bin','industrial_pastic_container','industrial_pastic_container');mod('clay','planter_pot_clay','planter_pot_clay')
 # small は大きさがまちまちなので 512 にそろえる（エアコンとシャッターだけ 1024 の絵を big 側へ）
-h=json.dumps(H,separators=(',',':')).encode();h+=b' '*(-len(h)%4);(R/'src/tex.bin').write_bytes(struct.pack('<I',len(h))+h+b''.join(blobs));print('合計',round((off+len(h))/1e6,2),'MB')
+for f,H,bl in(('tex',H,blobs),('tex_s',Hs,bs)):
+    h=json.dumps(H,separators=(',',':')).encode();h+=b' '*(-len(h)%4);d=struct.pack('<I',len(h))+h+b''.join(bl);(R/f'src/{f}.bin').write_bytes(d);print(f,round(len(d)/1e6,2),'MB')

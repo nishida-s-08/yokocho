@@ -18,7 +18,7 @@ A yokocho is a side street of tiny bars and eateries. The signs read, from the f
 It runs in the browser with three.js. Nothing is pre-rendered.
 
 - **Shops.** The street is a list of boxes in [`src/world.js`](src/world.js), with about 120 smaller things standing in it. Awnings, pipes, meters, beer crates and bottles are shapes made in [`props.mjs`](props.mjs). Air conditioners, plants, gas bottles, stools and bags are scanned or hand-made models from [Poly Haven](https://polyhaven.com), cut down to a few thousand triangles each.
-- **Surfaces.** Asphalt, plaster, wood, brick and rust are Poly Haven textures, packed by [`pack.py`](pack.py) into one 3 MB file. The rounded, worn edges on the woodwork are added in the shader.
+- **Surfaces.** Asphalt, plaster, wood, brick and rust are Poly Haven textures, packed by [`pack.py`](pack.py) into one 3 MB file, plus a half-size copy (0.8 MB) that phones use and that every other screen starts with. The rounded, worn edges on the woodwork are added in the shader.
 - **Light.** [`bake.mjs`](bake.mjs) shoots rays through that list and stores, for each of about 250,000 points on the walls and objects, how much light arrives from each of eight groups of lamps, with soft shadows and two bounces. It takes about a minute in Node, with no 3D software, and gives a 2 MB file. Because the groups stay separate, each shop can be switched on by itself and its glow on the opposite wall comes with it.
 - **Signs.** Drawn on 2D canvases with vertical writing handled by hand: long vowel marks turn, small kana shift, and letters stretch to fill the box the way painted signs do.
 - **Wet ground.** The alley is drawn a second time upside down, then blurred by how rough or flooded each patch of asphalt is.

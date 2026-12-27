@@ -1,6 +1,6 @@
-@font-face{font-family:"Yk Potta";src:url(pottaone-a.woff2)}@font-face{font-family:"Yk Potta K";src:url(pottaone-b.woff2)}
-@font-face{font-family:"Yk Boku";src:url(yujiboku-a.woff2)}@font-face{font-family:"Yk Boku K";src:url(yujiboku-b.woff2)}
-@font-face{font-family:"Yk Dela";src:url(delagothicone-a.woff2)}@font-face{font-family:"Yk Dela K";src:url(delagothicone-b.woff2)}
+@font-face{font-family:"Yk Potta";src:url(pottaone-a.woff2)}@font-face{font-family:"Yk Potta K";src:url(pottaone-b.woff2);unicode-range:U+3400-9FFF}
+@font-face{font-family:"Yk Boku";src:url(yujiboku-a.woff2)}@font-face{font-family:"Yk Boku K";src:url(yujiboku-b.woff2);unicode-range:U+3400-9FFF}
+@font-face{font-family:"Yk Dela";src:url(delagothicone-a.woff2)}@font-face{font-family:"Yk Dela K";src:url(delagothicone-b.woff2);unicode-range:U+3400-9FFF}
 @font-face{font-family:"Yk Script";src:url(ykscript-a.woff2)}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#05060a;color:#f4ead8;font:16px/1.5 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;touch-action:none}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}#view:active{cursor:grabbing}
