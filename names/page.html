@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your name in Japanese: {{count}} names in katakana, with readings</title>
+<meta name="description" content="Look up {{count}} first names and surnames in katakana, see how each one is read aloud in Japanese, and put yours on every sign of a back alley at night.">
+<link rel="canonical" href="https://nishida-s-08.github.io/yokocho/names/">
+<link rel="icon" href="../icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your name in Japanese: {{count}} names in katakana">
+<meta property="og:description" content="Look up your name, see how it is read, and hang it in a back alley in Japan.">
+<meta property="og:url" content="https://nishida-s-08.github.io/yokocho/names/">
+<meta property="og:image" content="https://nishida-s-08.github.io/yokocho/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Boku;src:url(../yujiboku-a.woff2);font-display:swap}
+:root{--wall:#2b2622;--deep:#211d1a;--wood:#dcc59c;--ink:#1f1712;--pale:#ede3d0;--dim:#b9ab95;--red:#9c3524}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--pale);font:17px/1.6 Avenir Next,Avenir,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #f0b65a;outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding:0 24px}
+header{background:var(--deep);padding:52px 0 48px}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px 56px;align-items:center}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.14;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+header p{margin-top:14px;max-width:34em;color:var(--dim)}
+form{margin-top:26px;max-width:460px}label{display:block;font-size:15px;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:20px;color:var(--ink);background:#fbf5e8;border:0;border-radius:3px;padding:12px 14px}
+#out{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;min-height:48px}
+#read{font-size:19px}#out a,#out button{font:inherit;font-size:16px;border-radius:3px;padding:10px 16px;text-decoration:none;cursor:pointer}
+#out a{background:var(--red);color:#fff6e6;border:1px solid var(--red)}#out button{background:none;color:var(--pale);border:1px solid #7b6d5c}
+.tag{background:linear-gradient(90deg,#0001,#fff1 30%,#0000 70%,#0002),repeating-linear-gradient(91deg,#8a642d12 0 2px,#0000 2px 7px,#8a642d0d 7px 8px,#0000 8px 13px),var(--wood);color:var(--ink);box-shadow:0 1px 0 #f3e3c4 inset,0 5px 9px #0006}
+#big{justify-self:center;width:132px;height:330px;display:grid;place-items:center;position:relative}
+#big::before,li a::before{content:"";position:absolute;top:9px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#4b3a2a;box-shadow:0 1px 0 #f5e6c8}
+#big b{font:400 64px/1.04 Boku,"Hiragino Mincho ProN",serif;writing-mode:vertical-rl;white-space:nowrap}
+nav{position:sticky;top:0;z-index:2;background:var(--wall);border-bottom:1px solid #463e37}
+nav .in{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:1 0 auto;min-width:34px;text-align:center;text-decoration:none;padding:12px 6px;font-size:16px;color:var(--dim)}nav a:hover{color:var(--pale)}
+section{margin-top:44px}h2{font-size:28px;font-weight:600;line-height:1.2}
+ul{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:18px 14px;border-top:5px solid #17120f;padding-top:16px}
+li a{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;min-height:236px;padding:24px 6px 10px;text-decoration:none;background:linear-gradient(90deg,#0001,#fff1 30%,#0000 70%,#0002),var(--wood);color:var(--ink);box-shadow:0 1px 0 #f3e3c4 inset,0 4px 7px #0005}
+li:nth-child(3n) a{background-color:#d3ba8f}li:nth-child(5n+2) a{background-color:#e2cda7}li:nth-child(7n+4) a{background-color:#cdb488}
+li b{flex:1;font:400 26px/1.06 Boku,"Hiragino Mincho ProN",serif;writing-mode:vertical-rl;white-space:nowrap}
+li span{margin-top:10px;font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere;text-align:center}
+li i{font-style:normal;font-size:13px;line-height:1.3;color:#54412f;text-align:center}
+li a:hover{background-color:#f0dfbc}li:target a{outline:3px solid #f0b65a;outline-offset:3px}
+.how{margin-top:72px;background:var(--deep);padding:52px 0 60px}.how .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.how h2{margin-bottom:14px}.how p+p{margin-top:12px}.how p{max-width:36em}.how img{width:100%;height:auto;display:block;border-radius:3px}.how a{text-underline-offset:3px}
+footer{padding:26px 0 40px;color:var(--dim);font-size:15px}
+@media(max-width:720px){header{padding:32px 0}header .in{grid-template-columns:minmax(0,1fr)}#big{display:none}#read{flex-basis:100%}.how .in{grid-template-columns:minmax(0,1fr)}.in{padding:0 16px}ul{gap:14px 10px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div><h1>Your name in Japanese</h1>
+<p>Names from other languages are written in katakana, by sound. Look yours up below, or type it here.</p>
+<form id="f" autocomplete="off"><label for="n">Name</label><input id="n" maxlength="18" spellcheck="false" autocapitalize="words" value="Olivia"></form>
+<div id="out"><span id="read" aria-live="polite"></span><a id="go" href="../?lang=en">Put it on the signs</a><button type="button" id="copy">Copy katakana</button></div></div>
+<div id="big" class="tag"><b lang="ja">オリビア</b></div>
+</div></header>
+<nav aria-label="Names by first letter"><div class="in">{{nav}}</div></nav>
+<main class="in">
+{{list}}
+</main>
+<div class="how"><div class="in">
+<div><h2>How to read a tag</h2>
+<p>The brush letters are katakana, read from top to bottom. Under your name is the same thing in Latin letters, sound by sound: Jack is <em>jak-ku</em>.</p>
+<p>A line over a vowel means you hold it for two beats, so Aaron starts with a long <em>ā</em>. In katakana that is the long bar: アーロン.</p>
+<p>Japanese has one sound where English has L and R, and most consonants need a vowel after them. That is why Alice ends in <em>su</em> and Lily becomes <em>ri-rī</em>.</p>
+<p>First and last names are separated by a dot: エマ・スミス is Emma Smith.</p></div>
+<div><h2>Is there only one right spelling?</h2>
+<p>No. Katakana follows the way you say your name, so David can be デイビッド, デイヴィッド or デビッド. The list gives one common spelling for each. If yours sounds different, go with your own sound.</p>
+<p>If a visa, bank or school in Japan already has your name in katakana, keep using that spelling.</p>
+<p>Names that are not on the list are worked out from their letters, so check those with someone who reads Japanese before you print or ink them.</p></div>
+<div><a href="../?lang=en"><img src="../ogp.jpg" width="1200" height="630" loading="lazy" alt="A narrow Japanese alley at night, wet ground, with one name on every lantern and neon sign"></a></div>
+<div><h2>See it on a street</h2><p>Every tag here opens <a href="../?lang=en">Yokocho</a>, a small back alley drawn live in your browser. All the shops take your name for the night, and you can save a picture or a short video. It is free and needs no account.</p></div>
+</div></div>
+<footer><div class="in">Found a spelling that looks wrong? <a href="https://github.com/nishida-s-08/yokocho/issues">Tell me on GitHub</a>. The code is open too.</div></footer>
+<script>{{js}}</script>
+</body>
+</html>
