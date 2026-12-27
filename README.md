@@ -9,7 +9,7 @@ Type your name. A back alley in Japan opens for the night, and every sign, lante
 - Names in Latin letters are turned into katakana. A table covers about 1,000 common names and surnames and sound rules handle the rest. You can edit the result before the lights come on. The table is also a page of its own: [984 names in katakana, with readings](https://nishida-s-08.github.io/yokocho/names/).
 - Scroll or drag to walk to the end.
 - Save a picture (1440p) or a 14 second video, wide or tall depending on your screen.
-- The link keeps the name after the `#`, so it is never sent to the server. The page sends nothing anywhere.
+- The link keeps the name after the `#`, so it is never sent to the server.
 
 A yokocho is a side street of tiny bars and eateries. The signs read, from the front: name + *yokocho* on the gate, a red paper lantern, *karaoke*, *snack* (a small bar), *izakaya*, *kissa* (coffee shop), and *taishū sakaba* (a pub for everyone) above the curtain.
 
@@ -39,3 +39,5 @@ python3 -m http.server -d docs
 ```
 
 Written with Claude Code. Code is MIT. Models and textures are from [Poly Haven](https://polyhaven.com) (CC0). Includes [three.js](https://threejs.org) (MIT) and cut-down versions of Potta One, Yuji Boku, Dela Gothic One and Sacramento (renamed Yk Script) under the SIL Open Font License, see [FONTS-OFL.txt](FONTS-OFL.txt).
+
+The hosted page counts visits with [GoatCounter](https://www.goatcounter.com/): page path, title, referring site and screen width, without cookies. Copies you host yourself are not counted.

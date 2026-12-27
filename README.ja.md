@@ -9,7 +9,7 @@
 - 英語の名前はカタカナに変わります。よくある名前と名字は約1,000個の表から、ほかは読み方の規則で変換します。看板に出る文字は自分で直せます
 - スクロールか上下のドラッグで、突き当たりまで歩けます
 - 画像と14秒の動画で保存できます。横長か縦長かは画面の向きに合わせます
-- リンクの名前は `#` の後ろに入るので、サーバーには送られません。このページはどこにも何も送りません
+- リンクの名前は `#` の後ろに入るので、サーバーには送られません
 
 ## 作り方
 
@@ -27,3 +27,5 @@ three.js を使い、ブラウザの中でその場で描いています。
 - [Night Stall](https://github.com/nishida-s-08/night-stall)：やることを終えるたびに屋台に灯りがつくリスト（英語）
 
 Claude Code で書きました。コードは MIT です。モデルと質感は [Poly Haven](https://polyhaven.com)（CC0）の物です。[three.js](https://threejs.org)（MIT）と、文字を減らした Potta One・Yuji Boku・Dela Gothic One・Sacramento（Yk Script に改名）を SIL Open Font License で同梱しています（[FONTS-OFL.txt](FONTS-OFL.txt)）。
+
+公開しているページでは、訪問数を [GoatCounter](https://www.goatcounter.com/) で数えています。送るのはページの場所と題名、どのサイトから来たか、画面の幅だけで、Cookie は使いません。ご自分で置いたページは数えません。
