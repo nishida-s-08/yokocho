@@ -20,4 +20,9 @@
 - 看板の縦書きは、伸ばし棒を回し、小さい「ッ」や「ャ」をずらし、枠いっぱいに文字を伸ばしています
 - 濡れた地面は、路地を上下逆にもう一度描いて、アスファルトの粗さと水たまりに合わせてぼかしています
 
+## ほかの作品
+
+- [Seaside Local](https://github.com/nishida-s-08/seaside-local)：海沿いのローカル線に1駅ぶん乗る集中タイマー
+- [Night Stall](https://github.com/nishida-s-08/night-stall)：やることを終えるたびに屋台に灯りがつくリスト（英語）
+
 Claude Code で書きました。コードは MIT です。[three.js](https://threejs.org)（MIT）と、文字を減らした Potta One・Yuji Boku・Dela Gothic One・Sacramento（Yk Script に改名）を SIL Open Font License で同梱しています（[FONTS-OFL.txt](FONTS-OFL.txt)）。

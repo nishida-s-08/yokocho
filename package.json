@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "bake": "node bake.mjs",
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=docs/app.js && cp src/index.html src/style.css src/light.bin src/sw.js src/manifest.webmanifest src/icon-192.png src/icon-512.png fonts/*.woff2 docs/"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --charset=utf8 --outfile=docs/app.js && cp src/index.html src/style.css src/light.bin src/sw.js src/manifest.webmanifest src/icon-192.png src/icon-512.png fonts/*.woff2 docs/"
   },
   "dependencies": { "three": "0.187.0" },
   "devDependencies": { "esbuild": "^0.25.0" }

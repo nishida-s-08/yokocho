@@ -22,6 +22,11 @@ No photos, textures or 3D models. The shops, the light and the wear on the walls
 - **Signs.** Drawn on 2D canvases with vertical writing handled by hand: long vowel marks turn, small kana shift, and letters stretch to fill the box the way painted signs do.
 - **Wet ground.** The alley is drawn a second time upside down, then blurred by how rough or flooded each patch of asphalt is.
 
+## More places
+
+- [Seaside Local](https://github.com/nishida-s-08/seaside-local): a focus timer that is one stop on a train by the sea
+- [Night Stall](https://github.com/nishida-s-08/night-stall): a to-do list that lights up a ramen stall
+
 ## Build
 
 ```bash
