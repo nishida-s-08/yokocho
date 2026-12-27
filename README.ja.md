@@ -24,7 +24,7 @@ three.js を使い、ブラウザの中でその場で描いています。
 ## ほかの作品
 
 - [Seaside Local](https://github.com/nishida-s-08/seaside-local)：海沿いのローカル線に1駅ぶん乗る集中タイマー
-- [Night Stall](https://github.com/nishida-s-08/night-stall)：やることを終えるたびに屋台に灯りがつくリスト（英語）
+- [Night Stall](https://github.com/nishida-s-08/night-stall/blob/main/README.ja.md)：やることを終えるたびに屋台に灯りがつくリスト（画面は英語）
 
 Claude Code で書きました。コードは MIT です。モデルと質感は [Poly Haven](https://polyhaven.com)（CC0）の物です。[three.js](https://threejs.org)（MIT）と、文字を減らした Potta One・Yuji Boku・Dela Gothic One・Sacramento（Yk Script に改名）を SIL Open Font License で同梱しています（[FONTS-OFL.txt](FONTS-OFL.txt)）。
 
