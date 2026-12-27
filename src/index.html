@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yokocho: every shop is named after you</title>
+<meta name="description" content="Type your name and a back alley in Japan opens for the night, with every sign, lantern and curtain named after you.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05060a">
+<link rel="canonical" href="https://nishida-s-08.github.io/yokocho/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yokocho: every shop is named after you">
+<meta property="og:description" content="Type your name and a back alley in Japan opens for the night.">
+<meta property="og:url" content="https://nishida-s-08.github.io/yokocho/">
+<meta property="og:image" content="https://nishida-s-08.github.io/yokocho/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<main>
+  <form id="f" autocomplete="off">
+    <label for="n" data-t="ask"></label>
+    <div class="line"><input id="n" maxlength="18" enterkeyhint="done" spellcheck="false" autocapitalize="words"><button data-t="open"></button></div>
+    <p id="kanaRow"><label for="k" data-t="reads"></label><input id="k" maxlength="12" lang="ja"></p>
+  </form>
+  <div id="bar"><button type="button" id="again" data-t="again"></button><button type="button" id="pic" data-t="pic"></button><button type="button" id="vid" data-t="vid"></button><button type="button" id="link" data-t="link"></button></div>
+  <p id="hint" data-t="hint"></p><p id="say" aria-live="polite"></p>
+</main>
+<a id="how" href="https://github.com/nishida-s-08/yokocho" data-t="how"></a>
+<p class="sorry">This page needs WebGL 2. Please try another browser.</p>
+<script src="app.js"></script>
+</body>
+</html>
