@@ -13,10 +13,11 @@
 
 ## 作り方
 
-写真も3Dモデルも使っていません。店も光も壁の汚れもコードです。
+three.js を使い、ブラウザの中でその場で描いています。
 
-- 路地は約220個の箱の一覧でできています（`src/world.js`）
-- `bake.mjs` が、壁や床の一点ずつに、8組の灯りからどれだけ光が届くかを、影と2回の照り返しまで含めて計算します。組ごとに分けて持っているので、店を1軒ずつともすと、向かいの壁の照り返しも一緒に変わります
+- 路地は箱の一覧でできていて（`src/world.js`）、そこに小物が約120個立っています。波板のひさし、配管、メーター、ビールケース、瓶は `props.mjs` で形から作りました。室外機、植木、ガスボンベ、腰かけ、袋は [Poly Haven](https://polyhaven.com) のモデルを軽くした物です
+- アスファルト、しっくい、木、れんが、さびの質感も Poly Haven の素材で、`pack.py` で3MBにまとめました。木の角の丸みと擦れはシェーダーで足しています
+- `bake.mjs` が、壁・床・小物の約25万か所に、8組の灯りからどれだけ光が届くかを、影と2回の照り返しまで含めて計算します。組ごとに分けて持っているので、店を1軒ずつともすと、向かいの壁の照り返しも一緒に変わります。計算は Node だけで約1分です
 - 看板の縦書きは、伸ばし棒を回し、小さい「ッ」や「ャ」をずらし、枠いっぱいに文字を伸ばしています
 - 濡れた地面は、路地を上下逆にもう一度描いて、アスファルトの粗さと水たまりに合わせてぼかしています
 
@@ -25,4 +26,4 @@
 - [Seaside Local](https://github.com/nishida-s-08/seaside-local)：海沿いのローカル線に1駅ぶん乗る集中タイマー
 - [Night Stall](https://github.com/nishida-s-08/night-stall)：やることを終えるたびに屋台に灯りがつくリスト（英語）
 
-Claude Code で書きました。コードは MIT です。[three.js](https://threejs.org)（MIT）と、文字を減らした Potta One・Yuji Boku・Dela Gothic One・Sacramento（Yk Script に改名）を SIL Open Font License で同梱しています（[FONTS-OFL.txt](FONTS-OFL.txt)）。
+Claude Code で書きました。コードは MIT です。モデルと質感は [Poly Haven](https://polyhaven.com)（CC0）の物です。[three.js](https://threejs.org)（MIT）と、文字を減らした Potta One・Yuji Boku・Dela Gothic One・Sacramento（Yk Script に改名）を SIL Open Font License で同梱しています（[FONTS-OFL.txt](FONTS-OFL.txt)）。
