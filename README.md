@@ -6,7 +6,7 @@ Type your name. A back alley in Japan opens for the night, and every sign, lante
 
 ![The lights of a narrow Japanese alley come on shop by shop, and the camera walks to the last one. Every sign says Emma](docs/alley.webp)
 
-- Names in Latin letters are turned into katakana. A table covers about 950 common names and surnames and sound rules handle the rest. You can edit the result before the lights come on.
+- Names in Latin letters are turned into katakana. A table covers about 1,000 common names and surnames and sound rules handle the rest. You can edit the result before the lights come on.
 - Scroll or drag to walk to the end.
 - Save a picture (1440p) or a 14 second video, wide or tall depending on your screen.
 - The link keeps the name after the `#`, so it is never sent to the server. The page sends nothing anywhere.
